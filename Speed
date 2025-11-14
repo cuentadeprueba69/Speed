@@ -1,0 +1,69 @@
+-- SETTINGS
+local initialSpeed = 16
+local minSpeed = 4
+local maxSpeed = 100
+local speedStep = 2
+
+-- REFERENCES
+local player = game.Players.LocalPlayer
+local character = player.Character or player.CharacterAdded:Wait()
+local humanoid = character:WaitForChild("Humanoid")
+
+-- Set initial speed
+humanoid.WalkSpeed = initialSpeed
+
+-- CREATE GUI
+local screenGui = Instance.new("ScreenGui")
+screenGui.Parent = player:WaitForChild("PlayerGui")
+
+-- DRAGGABLE FRAME
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 170, 0, 100)
+frame.Position = UDim2.new(0.7, 0, 0.6, 0)
+frame.BackgroundColor3 = Color3.fromRGB(40, 40, 40)
+frame.Active = true
+frame.Draggable = true
+frame.Parent = screenGui
+
+-- CURRENT SPEED LABEL
+local speedLabel = Instance.new("TextLabel")
+speedLabel.Size = UDim2.new(0, 150, 0, 30)
+speedLabel.Position = UDim2.new(0, 10, 0, 5)
+speedLabel.BackgroundTransparency = 1
+speedLabel.TextScaled = true
+speedLabel.TextColor3 = Color3.fromRGB(255, 255, 255)
+speedLabel.Text = "Speed: " .. humanoid.WalkSpeed
+speedLabel.Parent = frame
+
+-- "+" BUTTON (RED)
+local plusButton = Instance.new("TextButton")
+plusButton.Size = UDim2.new(0, 60, 0, 50)
+plusButton.Position = UDim2.new(0, 10, 0, 40)
+plusButton.Text = "+"
+plusButton.TextScaled = true
+plusButton.BackgroundColor3 = Color3.fromRGB(255, 0, 0)
+plusButton.Parent = frame
+
+-- "-" BUTTON (BLUE)
+local minusButton = Instance.new("TextButton")
+minusButton.Size = UDim2.new(0, 60, 0, 50)
+minusButton.Position = UDim2.new(0, 90, 0, 40)
+minusButton.Text = "-"
+minusButton.TextScaled = true
+minusButton.BackgroundColor3 = Color3.fromRGB(0, 120, 255)
+minusButton.Parent = frame
+
+-- Function to update speed
+local function updateSpeed(amount)
+    humanoid.WalkSpeed = math.clamp(humanoid.WalkSpeed + amount, minSpeed, maxSpeed)
+    speedLabel.Text = "Speed: " .. humanoid.WalkSpeed
+end
+
+-- Button events
+plusButton.MouseButton1Click:Connect(function()
+    updateSpeed(speedStep)
+end)
+
+minusButton.MouseButton1Click:Connect(function()
+    updateSpeed(-speedStep)
+end)
